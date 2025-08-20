@@ -10,7 +10,7 @@ export type Brewery = {
 };
 
 export async function fetchBreweries(max = 200): Promise<Brewery[]> {
-  console.log(`Fetching breweries from ${API_URL}`);
+  console.debug(`fetchBreweries: Fetching breweries from ${API_URL}`);
 
   const response = await fetch(`${API_URL}?per_page=${max}`);
 
