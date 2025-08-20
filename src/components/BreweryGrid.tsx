@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import type { Brewery } from "../data/brewery-list";
 
 type BreweryGridProps = {
@@ -5,6 +6,18 @@ type BreweryGridProps = {
 };
 
 export function BreweryGrid({ breweries }: BreweryGridProps) {
+  const sorted = useMemo(() => {
+    breweries.sort((a, b) => {
+      if (a.brewery_type === b.brewery_type) {
+        return a.name.localeCompare(b.name);
+      } else {
+        return a.brewery_type.localeCompare(b.brewery_type);
+      }
+    });
+
+    return breweries;
+  }, [breweries]);
+
   return (
     <table className="mt-4 table-auto border border-gray-300 w-full">
       <thead>
@@ -15,7 +28,7 @@ export function BreweryGrid({ breweries }: BreweryGridProps) {
         </tr>
       </thead>
       <tbody>
-        {breweries.map((brewery) => (
+        {sorted.map((brewery) => (
           <tr key={brewery.id} className="even:bg-gray-300">
             <td className="p-2">{brewery.name}</td>
             <td className="p-2 text-center">{brewery.country}</td>
