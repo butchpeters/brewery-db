@@ -1,17 +1,34 @@
 import type { Brewery } from "../data/brewery-list";
 import { Pagination } from "./Pagination";
 import { useGrid } from "../hooks/useGrid";
+import { Filter } from "./Filter";
 
 type BreweryGridProps = {
   breweries: Brewery[];
 };
 
 export function BreweryGrid({ breweries }: BreweryGridProps) {
-  const { page, setPage, maxPages, activePage } = useGrid(breweries);
+  const {
+    page,
+    setPage,
+    maxPages,
+    activePage,
+    filterOptions,
+    selectedType,
+    setSelectedType,
+  } = useGrid(breweries);
 
   return (
     <div className="mt-4">
-      <Pagination page={page} max={maxPages} onPageChanged={setPage} />
+      <div className="flex justify-between">
+        <Filter
+          label="Brewery type"
+          options={filterOptions}
+          selected={selectedType}
+          onChange={setSelectedType}
+        />
+        <Pagination page={page} max={maxPages} onPageChanged={setPage} />
+      </div>
       <table className="mt-4 table-auto border border-gray-300 w-full">
         <thead>
           <tr>
